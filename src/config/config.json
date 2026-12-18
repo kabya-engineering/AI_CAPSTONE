@@ -1,0 +1,10 @@
+{
+  "llm_provider": "anthropic",
+  "openai_model": "gpt-4o-mini",
+  "gemini_model": "gemini-3.5-flash",
+  "anthropic_model": "claude-haiku-4-5-20251001",
+  "max_workers": 1,
+  "data_dir": "data",
+  "output_dir": "output",
+  "log_dir": "logs"
+}

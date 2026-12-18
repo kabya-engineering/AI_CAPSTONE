@@ -1,0 +1,12 @@
+{
+  "customer_name": "Priya Sharma",
+  "email": "priya.sharma@example.com",
+  "phone_number": "+91-9876543210",
+  "complaint_category": "Product Defect",
+  "issue_description": "The wireless router XR-200 overheats within minutes of being switched on and disconnects randomly. This is the second defective unit received, and the issue persists despite multiple reset attempts, affecting the customer's work from home setup.",
+  "resolution_provided": "Pending. No replacement has been arranged yet.",
+  "is_complaint": "Yes",
+  "escalation_required": "Yes",
+  "supporting_document_available": "Yes",
+  "overall_case_status": "Open"
+}

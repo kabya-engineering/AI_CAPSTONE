@@ -1,0 +1,14 @@
+# Secrets -- never commit real API keys
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS cruft
+.DS_Store
+
+# Runtime logs -- regenerated per run, not part of the submission
+logs/*.log

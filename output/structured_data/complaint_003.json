@@ -1,0 +1,12 @@
+{
+  "customer_name": "Ananya Iyer",
+  "email": "ananya.iyer@example.com",
+  "phone_number": "+91-9988776655",
+  "complaint_category": "Delivery",
+  "issue_description": "Order #58213 was expected to arrive three days ago with no courier updates since dispatch. The tracking page has not been updated in 72 hours, and the customer urgently needs the package for an event this weekend.",
+  "resolution_provided": "The shipment has been located at the regional hub and redispatched with priority handling; new delivery is expected within 24 hours.",
+  "is_complaint": "Yes",
+  "escalation_required": "No",
+  "supporting_document_available": "No",
+  "overall_case_status": "In Progress"
+}

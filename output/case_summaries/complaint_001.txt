@@ -1,0 +1,25 @@
+# Internal Case Summary
+
+**CASE OVERVIEW**
+Priya Sharma has filed a complaint regarding a defective wireless router (XR-200) that overheats and disconnects randomly. This is the second defective unit the customer has received.
+
+**KEY ISSUE**
+- Product defect: Router overheats within minutes of activation and experiences random disconnections
+- Multiple troubleshooting attempts (reset) have been unsuccessful
+- Recurring issue across two units, impacting customer's work-from-home operations
+
+**ACTION TAKEN**
+- Case logged and escalated as required
+- Supporting documentation available on file
+- No resolution provided to date
+
+**CURRENT STATUS**
+- **Open** – No replacement arranged yet
+- Escalation flagged as necessary
+
+**RECOMMENDED NEXT ACTION**
+1. Arrange immediate replacement unit (third unit) for customer
+2. Conduct quality check on replacement before shipment
+3. Consider root cause analysis on XR-200 batch for potential manufacturing defect
+4. Contact customer within 24 hours with replacement timeline
+5. Document all correspondence in case file for follow-up

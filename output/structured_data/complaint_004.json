@@ -1,0 +1,12 @@
+{
+  "customer_name": "Karan Verma",
+  "email": "karan.verma@example.com",
+  "phone_number": "+91-9090909090",
+  "complaint_category": "Account Access",
+  "issue_description": "Customer is locked out of their online account portal after multiple failed login attempts, and the password reset link is not arriving in their inbox. This has persisted for two days, impacting their ability to manage active service requests and invoices.",
+  "resolution_provided": "Identity verification in progress with the account security team",
+  "is_complaint": "Yes",
+  "escalation_required": "Yes",
+  "supporting_document_available": "Yes",
+  "overall_case_status": "Escalated"
+}

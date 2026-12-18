@@ -1,0 +1,15 @@
+Customer Name: Ananya Iyer
+Email: ananya.iyer@example.com
+Phone: +91-9988776655
+
+Product/Service Involved: Home Delivery - Order #58213
+
+Complaint Description: My order was expected to arrive three days ago but there has been no update from the courier since dispatch.
+
+Issue Details: Tracking page has not updated in 72 hours. I need the package urgently as it contains a gift for an event this weekend.
+
+Resolution Provided: The shipment has been located at the regional hub and redispatched with priority handling; new delivery is expected within 24 hours.
+
+Escalation Information: No escalation required at this time.
+
+Supporting Information: None provided.

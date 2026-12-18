@@ -1,0 +1,12 @@
+{
+  "customer_name": "Sneha Kulkarni",
+  "email": "sneha.kulkarni@example.com",
+  "phone_number": null,
+  "complaint_category": "Customer Service",
+  "issue_description": "Customer was treated rudely by a staff member at the service counter during a product exchange inquiry. The staff member was dismissive, unprofessional, and raised their voice when the customer asked for clarification on the exchange policy.",
+  "resolution_provided": "Store manager has been notified and will review the incident with the staff member involved.",
+  "is_complaint": "Yes",
+  "escalation_required": "Yes",
+  "supporting_document_available": "No",
+  "overall_case_status": "Escalated"
+}

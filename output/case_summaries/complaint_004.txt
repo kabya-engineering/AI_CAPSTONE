@@ -1,0 +1,24 @@
+# INTERNAL CASE SUMMARY
+
+**Customer:** Karan Verma | karan.verma@example.com | +91-9090909090
+
+**Case Overview:**
+Account access complaint requiring escalation. Customer locked out of online portal for two days following multiple failed login attempts.
+
+**Key Issue:**
+- Portal access blocked after failed login attempts
+- Password reset link not delivering to inbox
+- Unable to manage active service requests and invoices
+
+**Action Taken:**
+- Case escalated to account security team
+- Identity verification initiated
+
+**Current Status:**
+Escalated | Pending resolution from security team
+
+**Recommended Next Action:**
+1. Prioritize identity verification completion
+2. Reset account access and reinitiate password reset process
+3. Confirm email delivery to customer
+4. Provide estimated resolution timeline to customer

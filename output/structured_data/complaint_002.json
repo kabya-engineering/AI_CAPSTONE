@@ -1,0 +1,12 @@
+{
+  "customer_name": "Rohan Mehta",
+  "email": "rohan.mehta@example.com",
+  "phone_number": "+91-9123456780",
+  "complaint_category": "Billing",
+  "issue_description": "Customer was charged twice for the same monthly subscription (INR 999) on the same day. Bank statement shows two identical charges for the Premium subscription plan.",
+  "resolution_provided": "A refund of INR 999 has been processed and should reflect in the customer's account within 5-7 business days.",
+  "is_complaint": "Yes",
+  "escalation_required": "No",
+  "supporting_document_available": "Yes",
+  "overall_case_status": "Resolved"
+}
