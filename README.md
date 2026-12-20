@@ -22,7 +22,7 @@ every complaint document, automatically:
 3. **Generates a concise internal case summary** for support management.
 4. **Writes a consolidated `final_report.csv`** across all processed cases.
 
-The three AI tasks are explicitly orchestrated (not one giant prompt): the
+The three AI tasks are explicitly orchestrated : the
 extraction step runs first, and the two generation steps then run
 **concurrently** off its output. Multiple documents in a batch are also
 processed concurrently.
@@ -94,7 +94,7 @@ project1_complaint_processing/
 │   │   ├── settings.py      # loads config.json + .env, env var overrides config.json (was src/config.py)
 │   │   └── config.json      # non-secret app config: provider, models, concurrency, paths
 │   ├── models/
-│   │   └── schemas.py       # Pydantic schemas: ComplaintExtraction, CaseRecord (was src/models.py)
+│   │   └── schemas.py       # Pydantic schemas: ComplaintExtraction, CaseRecord 
 │   ├── components/           # reusable integrations / building blocks
 │   │   ├── document_loader.py   # ingestion via LangChain loaders: .txt / .pdf / .docx -> plain text
 │   │   └── llm_client.py        # provider abstraction: openai / gemini / anthropic (LangChain chat models); mock (regex) commented out
@@ -140,8 +140,8 @@ per-call.
 | Variable          | Required | Description |
 |-------------------|----------|-------------|
 | `OPENAI_API_KEY`  | Only if `llm_provider: "openai"` | Your OpenAI API key |
-| `GEMINI_API_KEY`  | Only if `llm_provider: "gemini"` | Your Gemini API key. `GOOGLE_API_KEY` is also accepted as a fallback (used only if `GEMINI_API_KEY` is unset) since that's the name Google AI Studio itself tells you to use — see `src/config/settings.py`. A real key always starts with `AIza`; if the batch fails with `API_KEY_INVALID`, double-check that prefix (capital "I", not a lowercase "l" — easy to mistype) |
-| `ANTHROPIC_API_KEY` | Only if `llm_provider: "anthropic"` | Your Anthropic API key (from [console.anthropic.com](https://console.anthropic.com/)), starts with `sk-ant-` |
+| `GEMINI_API_KEY`  | Only if `llm_provider: "gemini"` | Your Gemini API key. `GOOGLE_API_KEY` is also accepted as a fallback (used only if `GEMINI_API_KEY` is unset)|
+| `ANTHROPIC_API_KEY` | Only if `llm_provider: "anthropic"` | Your Anthropic API key |
 
 **Application config — `src/config/config.json`** (versioned, safe to commit and review in a PR):
 
@@ -154,11 +154,7 @@ per-call.
 | `max_workers`  | `4`¹ | Batch concurrency (invalid/zero values fall back to a safe default of 4/1) |
 | `data_dir`, `output_dir`, `log_dir` | `data`, `output`, `logs` | Folder overrides, resolved relative to the project root |
 
-¹ Ship-committed `config.json` may currently hold a different value than
-this README default (e.g. a specific provider or model picked for local
-testing) — the table shows what `settings.py` falls back to if a key is
-*removed* from `config.json` entirely, not necessarily what's checked in
-right now. Check `src/config/config.json` directly for the live values.
+
 
 Setting `llm_provider` to `openai`, `gemini`, or `anthropic` (with the
 matching API key in `.env`) switches every extraction/generation call to
@@ -167,9 +163,9 @@ implement the same `BaseLLMProvider` interface.
 
 ### Running Without an LLM (offline / no API key)
 
-The project was originally built so it **runs fully offline by default**
+The project also support **runs fully offline by default**
 (`llm_provider: "mock"`) via a deterministic rule-based `MockLLMProvider` —
-no API key, no network call, no cost. That class still exists in
+no API key, no network call. That class still exists in
 `src/components/llm_client.py`, but it is **currently commented out** (along
 with its `_PROVIDER_REGISTRY` entry and the `get_provider()` special-case
 that used to give `"mock"` its own explanatory error — that block is also
@@ -181,38 +177,14 @@ API key. Running with `llm_provider: "mock"` (or any other value not in
 Cannot initialize LLM provider 'mock': Unknown LLM_PROVIDER: mock
 ```
 
-(exit code `1`, logged cleanly — see Error Handling & Exit Codes below; it
-is not a crash, but it's also not the more helpful, mock-specific message
-this project has used at other points — see "A dormant guardrail" below).
-**To restore offline/no-key testing**, uncomment the `MockLLMProvider`
-class and its `"mock": MockLLMProvider` line in
-`src/components/llm_client.py` (both are clearly marked with a comment
-explaining this), then set `llm_provider` to `"mock"` in `config.json`.
 
-**A dormant guardrail:** `get_provider()` in `src/components/llm_client.py`
-still contains a commented-out special case for `LLM_PROVIDER == "mock"`
-that raises a specific, actionable `RuntimeError` ("No LLM provider
-available: ... MockLLMProvider is currently commented out ... Set
-LLM_PROVIDER to 'openai', 'gemini', or 'anthropic' ... or uncomment
-MockLLMProvider ...") instead of the generic message above. It was written
-and verified working earlier in this project's history, but is presently
-**commented out alongside `MockLLMProvider` itself** — so right now,
-selecting `mock` gets the plain "Unknown LLM_PROVIDER" error, not that more
-helpful one. Uncommenting that block (independently of `MockLLMProvider`
-itself) would restore the better message without restoring the offline
-provider.
-
-**Observed in practice** (5-document batch, this project's sample data):
+**Test Results ** (5-document batch, this project's sample data):
 
 | Provider | Calls | Result | Wall time | Notes |
 |---|---|---|---|---|
-| `mock` (while it was still enabled) | 15 (local, no network) | 5/5 success | <0.2s | Free, offline, regex/templates — lower prose quality. Now commented out; see "Running Without an LLM" above |
-| `gemini` (free tier) | 15 | Partial — extraction succeeded for all 5, but several email/summary calls failed once the **20 requests/day** free quota was exhausted | ~6 min (1st run, heavy `429`/`503` retries) → quota exhausted on a 2nd run same day | LangChain's retry/backoff absorbed transient errors but couldn't do anything once the daily cap was hit |
+| `gemini` (free tier) | 15 |  **20 requests/day** free quota was exhausted | ~6 min | LangChain's retry/backoff absorbed transient errors but couldn't do anything once the daily cap was hit |
 | `anthropic` (`claude-haiku-4-5-20251001`) | 15 | 5/5 success, 0 retries needed | 11.02s | Fastest and most natural-reading output of the three real-LLM runs tested |
 
-This isn't a benchmark claim about the providers generally — just what was
-observed running this specific workload with free/low tier keys during
-development.
 
 ## How to Run
 
@@ -285,9 +257,7 @@ above plus `source_file` and `processing_errors`.
 ## Key Design Decisions
 
 - **Provider abstraction over a hard OpenAI/Gemini dependency.** The rest of
-  the app only talks to `BaseLLMProvider`, so swapping LLM backends (or
-  restoring the offline `MockLLMProvider`, currently commented out) never
-  touches `pipeline/workflow.py`, `pipeline/extraction.py`, etc.
+  the app only talks to `BaseLLMProvider`, so swapping LLM backends to different provider is possible allowing loose coupling.
 - **Pydantic as the contract, not the raw LLM response.** `ComplaintExtraction`
   is validated structured data; nothing downstream parses free text.
 - **Explicit orchestration.** Each AI task is its own module/function, chained
@@ -302,30 +272,14 @@ above plus `source_file` and `processing_errors`.
   generation tasks run concurrently via LangChain's `RunnableParallel` —
   demonstrating real workflow orchestration rather than one large
   sequential/monolithic LLM call.
-- **`tqdm` progress is per document, not per LLM call.** An earlier version
-  ticked once per LLM call (`total = documents × 3`), but that produced an
-  uneven, hard-to-read bar under real concurrency (ticks arriving in bursts
-  of 1, 3, 2... rather than clean percentages). `run_batch()` now ticks
-  once per document, only from the main thread inside its `as_completed`
-  loop — a 5-document batch advances in clean 20% steps, and since nothing
-  else ever calls `.update()`, no lock is needed at all. Verified with an
-  isolated failure-injection test that the bar still reaches exactly 100%
-  even when one document fails extraction entirely (the tick happens in a
-  `finally` block regardless of success/failure).
+- **`tqdm` progress is per document`run_batch()`** Is used to track each document progress during extraction and processing  .
 - **Fixed input folder, not a general file picker.** `main.py` always reads
-  from `config.DATA_DIR` (`data/`) — there is no path override flag — because
-  this is a batch job over one designated drop folder, not a general-purpose
-  document processor.
+  from `config.DATA_DIR` (`data/`) .
 - **LangChain for ingestion and LLM calling, not raw SDKs.** `components/document_loader.py`
   uses LangChain's `TextLoader`/`PyPDFLoader`/`Docx2txtLoader`, and
   `OpenAIProvider`/`GeminiProvider`/`AnthropicProvider` wrap
   `ChatOpenAI`/`ChatGoogleGenerativeAI`/`ChatAnthropic` with
-  `.with_structured_output(ComplaintExtraction)` instead of calling the
-  OpenAI/Google/Anthropic SDKs directly. This gets automatic retry/backoff on
-  transient `429`/`503` errors for free, and keeps all three providers'
-  structured output wired to the exact same Pydantic schema. The
-  `MockLLMProvider` was untouched by this — it has no LLM to wrap, so it
-  stayed pure regex/templates (it's now commented out separately; see below).
+  `.with_structured_output(ComplaintExtraction)` .
 - **`MockLLMProvider` is commented out, not deleted.** It's still fully
   present in `src/components/llm_client.py`, prefixed line-by-line with `#`, with a
   banner comment directly above explaining exactly what to uncomment (the
@@ -339,39 +293,8 @@ above plus `source_file` and `processing_errors`.
   (see "A dormant guardrail" above). Verified either way fails cleanly
   (exit `1`, clean log line) rather than crashing, and that
   `LLM_PROVIDER=anthropic` is unaffected.
-- **Adding `AnthropicProvider` touched exactly two files.** `config/settings.py`
-  (two new env vars) and `components/llm_client.py` (one new ~25-line class +
-  one registry entry) — `pipeline/workflow.py`, `pipeline/extraction.py`,
-  `pipeline/email_generator.py`, `pipeline/summary_generator.py`,
-  `pipeline/report.py` and `main.py` were not touched at all.
-  This is the provider abstraction paying for itself: the fourth backend was
-  wired in, tested, and run for real in a single session with zero risk to
-  the orchestration logic.
-- **`src/` is split into `config/` / `models/` / `components/` / `pipeline/` /
-  `utils/`**, not a flat list of files. `components/` holds reusable
-  integrations that don't know about the business process (document loading,
-  LLM providers); `pipeline/` holds the ordered business-process steps
-  (extraction → email/summary generation → report) that *do* know the
-  process shape. This is purely an import-path reorganization — moving a
-  file didn't change its internal logic, only where other modules reach it
-  from. One real bug surfaced by the move and fixed immediately:
-  `BASE_DIR = Path(__file__).resolve().parent.parent` in `config/settings.py`
-  assumed the file lived directly in `src/`; moving it one level deeper into
-  `src/config/` silently pointed `BASE_DIR` at `src/` instead of the project
-  root until a third `.parent` was added. Verified by confirming `output/`,
-  `logs/`, and `data/` still resolve to the project root, not inside `src/`.
 - **Secrets and application config are split by one rule: secret → `.env`,
-  not secret → `src/config/config.json`.** `LLM_PROVIDER`, model names, and
-  `MAX_WORKERS` used to live in `.env` alongside the actual API keys, which
-  meant a genuinely non-secret decision (which model to use) was sitting in
-  an untracked, un-reviewable file. `config/settings.py` now reads secrets
-  via `os.getenv()` only, and everything else via a small `_setting()`
-  helper that checks the environment first and falls back to `config.json`
-  — so `config.json` is the normal, versioned source of truth, but a stray
-  env var (`LLM_PROVIDER=mock python main.py`) still overrides it for a
-  one-off run without editing the committed file. Verified both paths work:
-  `config.json`'s value is picked up with no env var set, and an env var of
-  the same name overrides it when present.
+  not secret → `src/config/config.json`.**  
 
 ## Error Handling & Exit Codes
 
@@ -391,11 +314,7 @@ a raw Python traceback:
 | Output write | Writing one case's JSON/email/summary fails (e.g. permissions) | Logged per file; other cases still get written |
 | Output write | Writing `final_report.csv` itself fails | Logged as an error, process exits `1` |
 | Anything else | Unexpected bug | Full traceback logged via `logger.exception`, process exits `2` |
-| User | `Ctrl-C` | Process exits `130` |
 
-`python main.py`'s exit code is therefore meaningful for scripting/CI:
-`0` = fully successful, `1` = a known/handled failure, `2` = an unexpected
-bug, `130` = interrupted.
 
 ## Limitations
 
@@ -405,18 +324,4 @@ bug, `130` = interrupted.
   LLM" above). When it *was* enabled, it used heuristics/regex rather than
   a true LLM — good for offline grading/demo, but real OpenAI/Gemini/Anthropic
   mode should still be used to evaluate actual GenAI quality.
-- Text extraction for scanned/image-only PDFs is not supported (no OCR).
-- `ThreadPoolExecutor` is sufficient for this workload (I/O-bound LLM calls)
-  but would not scale to very large batches without a task queue.
-- A free-tier Gemini key is heavily rate-limited: a 5-document batch can take
-  several minutes (observed ~6 min) because LangChain's retry/backoff keeps
-  retrying `429`/`503` responses rather than failing fast. This is expected,
-  not a bug — a paid tier removes the wait.
-- `langchain-community` (used for the document loaders) is in the process of
-  being sunset upstream in favor of smaller standalone integration packages;
-  it still works today but may need a follow-up migration later.
 
-## Demonstration
-
-See `docs/Project1_Presentation.pptx` for an architecture walkthrough, or run
-`python main.py` and inspect `output/` + `logs/app.log` for a live demo.
