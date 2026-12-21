@@ -116,7 +116,7 @@ project1_complaint_processing/
 ## Setup Instructions
 
 ```bash
-cd project1_complaint_processing
+cd AI_CAPSTONE
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
